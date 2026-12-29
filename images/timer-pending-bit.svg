@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" font-family="Arial, Helvetica, sans-serif" font-size="14" role="img" aria-label="Timer output and pending bit before and after the fix">
+<g stroke="#d5dbe1"><path d="M150 14V180M250 14V180M350 14V180M450 14V180M550 14V180"/></g>
+<g fill="#5a6672" text-anchor="middle" font-size="13"><text x="150" y="200">0</text><text x="250" y="200">50</text><text x="350" y="200">100</text><text x="450" y="200">150</text><text x="550" y="200">200 ns</text></g>
+<g fill="#1b2530"><text x="8" y="46">Timer output</text><text x="8" y="101">Pending, before</text><text x="8" y="156">Pending, after</text></g>
+<g fill="none" stroke-width="2.6"><path stroke="#1b2530" d="M150 52H270V26H350V52H550"/><path stroke="#b3382c" d="M150 107H290V81H550"/><path stroke="#1F4E79" d="M150 162H290V136H370V162H550"/></g>
+<text x="556" y="86" fill="#b3382c" font-size="13">stuck at 1</text><text x="556" y="166" fill="#1F4E79" font-size="13">clears</text>
+</svg>
