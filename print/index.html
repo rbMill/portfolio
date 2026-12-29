@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rei Benedict L. Millano | Electronics engineering portfolio</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Fourth-year Electronics Engineering student at Batangas State University. Digital design, embedded hardware and finished 3D printed devices.">
+<meta property="og:title" content="Rei Benedict L. Millano | Electronics engineering portfolio">
+<meta property="og:description" content="Digital design, embedded hardware and finished 3D printed devices.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rbmill.github.io/portfolio/">
+<meta property="og:image" content="https://rbmill.github.io/portfolio/images/comparator-running.jpg">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#builds">More builds</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+  </nav>
+  <div class="hero-text">
+    <h1>Rei Benedict L. Millano</h1>
+    <p class="lead">I take devices from circuit and firmware to a finished case. Fourth-year Electronics Engineering student at Batangas State University, graduating in 2027, and hardware lead of a <span class="nb">RISC-V</span> capstone on FPGA.</p>
+    <p class="actions">
+      <a class="btn main" href="../Millano_Rei_Benedict_Resume.pdf" download>Download resume <small>PDF, 1 page</small></a>
+      <a class="btn" href="../Millano_Rei_Benedict_Portfolio.pdf" download>Download portfolio <small>PDF</small></a>
+    </p>
+    <p class="links"><a href="mailto:rbmillano97@gmail.com">rbmillano97@gmail.com</a><a href="https://github.com/rbMill">GitHub</a><a href="https://www.linkedin.com/in/rei-benedict-millano-067442312/">LinkedIn</a></p>
+  </div>
+  <figure class="hero-photo">
+    <img src="../images/comparator-running.jpg" width="1200" height="946" alt="Blue circuit board under power. Two red digits show 6 and 1, a green light marks A greater than B, and the name Rei Benedict L. Millano is printed on the board.">
+    <figcaption>My 4-bit comparator board, designed in KiCad. <a href="#comparator">How it works</a></figcaption>
+  </figure>
+</header>
+
+<main>
+<section id="projects" class="wrap index">
+  <h2>Projects</h2>
+  <p class="key">The light shows how far each project got. <span><i class="led g"></i>Built</span> <span><i class="led y"></i>Simulated</span> <span><i class="led b"></i>In development</span></p>
+  <table class="list">
+    <thead><tr><th>Project</th><th>My part</th><th>Evidence</th></tr></thead>
+    <tbody>
+    <tr><td><i class="led b" role="img" aria-label="In development"></i><a href="#riscv">Preemptive multitasking on <span class="nb">RISC-V</span></a></td><td>Project lead, hardware</td><td>12,057 block-level checks, 0 errors</td></tr>
+    <tr><td><i class="led g" role="img" aria-label="Built"></i><a href="#aden">ADEN 2.5 attendance device</a></td><td>Firmware, interface, enclosure</td><td>118 of 119 entries logged</td></tr>
+    <tr><td><i class="led g" role="img" aria-label="Built"></i><a href="#comparator">4-bit comparator board</a></td><td>Schematic and PCB layout</td><td>Fabricated, assembled and powered</td></tr>
+    <tr><td><i class="led y" role="img" aria-label="Simulated"></i><a href="#dpcm">DPCM image compressor</a></td><td>Team member</td><td>52.96 dB PSNR on a test image</td></tr>
+    <tr><td><i class="led g" role="img" aria-label="Built"></i><a href="#harvestguard">HarvestGuard fruit monitor</a></td><td>Casing design and soldering</td><td>1st runner-up, STM32 Hackathon 2026</td></tr>
+    <tr><td><i class="led g" role="img" aria-label="Built"></i><a href="#rccar">RC car and wireless controller</a></td><td>Design, firmware, build</td><td>Drives by controller or phone</td></tr>
+    <tr><td><i class="led g" role="img" aria-label="Built"></i><a href="#battery">Battery monitor</a></td><td>Firmware, protoboard, casing</td><td>Prototype from on-the-job training</td></tr>
+    <tr><td><i class="led g" role="img" aria-label="Built"></i><a href="#handyshopy">HandyShopy bag carrier</a></td><td>One of two designers</td><td>Working prototype</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Team projects name my own part. AI tools assisted with some code, testbenches and documentation, and the projects say where this matters.</p>
+</section>
+
+<section id="riscv" class="wrap project">
+  <div class="side">
+    <h2>Preemptive multitasking on a <span class="nb">RISC-V</span> processor</h2>
+    <dl><dt>State</dt><dd><i class="led b"></i>In development</dd><dt>Role</dt><dd>Project lead, hardware</dd><dt>Team</dt><dd>Four</dd><dt>Period</dt><dd>July 2026 to present</dd><dt>Tools</dt><dd>SystemVerilog, Vivado 2025.2, Artix-7 XC7A200T</dd></dl>
+    <p><a href="https://github.com/rbMill/star-platinum-the-world-riscv-fpga-preemptive-rtos">Code and test evidence on GitHub</a></p>
+  </div>
+  <div class="body">
+    <p>The RV32G processor designed by an earlier Batangas State University team runs one program at a time. It cannot pause a program, let another one run and then return to the first. The capstone adds this ability through a hardware timer interrupt and a small kernel with round-robin scheduling.</p>
+    <h3>A defect found before new hardware was added</h3>
+    <p>The inherited timer path had never been used. A block test showed that the timer-pending bit turned on correctly but stayed at 1 after the timer output went low. A processor in this state would keep receiving an interrupt that had already ended.</p>
+    <figure class="scope">
+      <svg viewBox="0 0 420 262" role="img" aria-label="Timing diagram. Before the fix the pending bit stays at 1. After the fix it clears at 110 nanoseconds.">
+        <path class="grid" d="M20 12V232M115 12V232M210 12V232M305 12V232M400 12V232"/>
+        <g class="tick"><text x="20" y="251" text-anchor="start">0</text><text x="115" y="251">50</text><text x="210" y="251">100</text><text x="305" y="251">150</text><text x="400" y="251" text-anchor="end">200 ns</text></g>
+        <text x="20" y="25">Timer output</text><path class="t w" d="M20 66H134V36H210V66H400"/>
+        <text x="20" y="101">Pending bit, before</text><path class="t r" d="M20 142H153V112H400"/><text class="rt" x="396" y="104" text-anchor="end">stuck at 1</text>
+        <text x="20" y="177">Pending bit, after</text><path class="t gr" d="M20 218H153V188H229V218H400"/><text class="gt" x="396" y="210" text-anchor="end">clears</text>
+      </svg>
+      <figcaption>Redrawn from the Vivado waveforms. After the change, the bit clears at 110 ns, one clock edge after the timer output falls.</figcaption>
+    </figure>
+    <p>The register updated only while an interrupt input was high, so it could never see the input fall. The correction is one line in the CSR module, and the test went from one failure in three checks to three passes. It has a cost: other interrupt inputs must now stay high until they are handled.</p>
+    <h3>Evidence so far</h3>
+    <table><tbody>
+      <tr><td>Timer-pending bit</td><td>Fixed. Three of three checks pass in Vivado simulation</td></tr>
+      <tr><td>ALU logic and shift block</td><td>12,057 checks, 0 errors, including 10,000 random inputs</td></tr>
+      <tr><td>Timer interrupt and return on the full core</td><td>Passes in Verilator. Still to be repeated in Vivado</td></tr>
+      <tr><td>Timer connection, process switching, FPGA board run</td><td>Planned for 2027</td></tr>
+    </tbody></table>
+    <p>I ran the Vivado tests and applied the pending-bit correction. The testbenches and the interrupt fixes were developed with AI assistance. The base processor is the work of Dimayuga, Ilao, Manalo and Montenegro (2026).</p>
+  </div>
+</section>
+
+<section id="aden" class="wrap project">
+  <div class="side">
+    <h2>ADEN 2.5 attendance device</h2>
+    <dl><dt>State</dt><dd><i class="led g"></i>Built and tested</dd><dt>Role</dt><dd>Firmware, interface and enclosure</dd><dt>Team</dt><dd>Five</dd><dt>Period</dt><dd>2026</dd><dt>Tools</dt><dd>ESP32-S3, C++, 3D printing</dd></dl>
+    <p><a href="https://github.com/rbMill/ADEN-2.5-Attendance-Device-ESP32-NFC-">Project page on GitHub</a></p>
+  </div>
+  <div class="body">
+    <p>Calling names takes class time, and paper sheets are easy to lose or falsify. The team built a self-contained device, shaped as a small arcade cabinet, that records time in and time out. Students enter their student code on the touchscreen.</p>
+    <div class="shots three">
+      <figure><img loading="lazy" src="../images/aden-breadboard.jpg" alt="Breadboard prototype with display and modules"><figcaption>Breadboard stage, with display, clock and audio running.</figcaption></figure>
+      <figure><img loading="lazy" src="../images/aden-frame.jpg" alt="Internal frame with protoboard and NFC module"><figcaption>Internal frame with the display and protoboard.</figcaption></figure>
+      <figure><img loading="lazy" src="../images/aden-finished.jpg" alt="Finished teal arcade-style enclosure"><figcaption>Finished device in its 3D printed enclosure.</figcaption></figure>
+    </div>
+    <ul>
+      <li><b>State machine.</b> The firmware moves between an idle clock, the entry screen and the record view, and returns to idle after 10 seconds without input.</li>
+      <li><b>Touch filtering.</b> Ten touch samples are collected and the most frequent key is accepted, which rejects false presses.</li>
+      <li><b>Local storage first.</b> Records are written to flash memory before they are sent by Wi-Fi, so a dropped connection does not lose data.</li>
+    </ul>
+    <h3>Results from the team report</h3>
+    <table class="num"><thead><tr><th>Test</th><th>Trials</th><th>Passed</th><th>Rate</th></tr></thead><tbody>
+      <tr><td>Attendance logging</td><td>119</td><td>118</td><td>99.2%</td></tr>
+      <tr><td>Rejection of repeated entries</td><td>11</td><td>11</td><td>100%</td></tr>
+      <tr><td>Touch interface response</td><td>30</td><td>30</td><td>100%</td></tr>
+      <tr><td>Motion sensor wake-up</td><td>20</td><td>18</td><td>90%</td></tr>
+      <tr><td>Wi-Fi transmission</td><td>10</td><td>9</td><td>90%</td></tr>
+    </tbody></table>
+    <p>One full entry takes about 3.0 seconds, and half of that is the audio prompt. The motion sensor did not detect a person at 250 cm.</p>
+    <p><b>Not finished.</b> The NFC module is installed, but card reading does not work yet because of driver problems.</p>
+  </div>
+</section>
+
+<section id="comparator" class="wrap project">
+  <div class="side">
+    <h2>4-bit comparator board</h2>
+    <dl><dt>State</dt><dd><i class="led g"></i>Fabricated and powered</dd><dt>Role</dt><dd>Schematic and PCB layout</dd><dt>Period</dt><dd>2025</dd><dt>Tools</dt><dd>KiCad, 74LS logic, JLCPCB</dd></dl>
+  </div>
+  <div class="body">
+    <p>This two-layer board takes two 4-bit numbers from DIP switches, shows each value from -7 to 7 on a seven-segment display with a sign light, and compares the two.</p>
+    <figure><img loading="lazy" src="../images/comparator-detail.jpg" alt="Lower half of the board: digits 6 and 1, comparison lights, DIP switches and the printed title block"><figcaption>A = 6 and B = -1 (sign light on), with the A &gt; B light on.</figcaption></figure>
+    <ul>
+      <li>74LS04 inverters and 74LS83 adders form the negative of each input.</li>
+      <li>74LS157 multiplexers choose the value to display, and 74LS48 decoders drive the digits.</li>
+      <li>A 74LS85 performs the comparison. Known bug: the comparison is wrong for some negative inputs. A fix is planned for a later version.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="dpcm" class="wrap project">
+  <div class="side">
+    <h2>DPCM image compressor on FPGA</h2>
+    <dl><dt>State</dt><dd><i class="led y"></i>Simulated</dd><dt>Role</dt><dd>Team member</dd><dt>Team</dt><dd>Five</dd><dt>Period</dt><dd>April to May 2026</dd><dt>Tools</dt><dd>Verilog, Vivado, Python, Artix-7 target</dd></dl>
+  </div>
+  <div class="body">
+    <p>The compressor stores the difference between neighbouring pixels instead of full pixel values. The red, green and blue channels are processed at the same time, with a fixed delay of two clock cycles.</p>
+    <table class="num short"><caption>Image quality on one 100 x 100 color image. A larger shift gives smaller values and lower quality.</caption><thead><tr><th>Shift setting</th><th>PSNR</th></tr></thead><tbody>
+      <tr><td>1</td><td>52.96 dB</td></tr><tr><td>2</td><td>44.54 dB</td></tr><tr><td>3</td><td>37.48 dB</td></tr><tr><td>4</td><td>31.03 dB</td></tr>
+    </tbody></table>
+    <p>The design met its timing constraints in Vivado and produced a bitstream. It was not demonstrated as a complete system on the board, which had no camera or display connection.</p>
+  </div>
+</section>
+
+<section id="harvestguard" class="wrap project">
+  <div class="side">
+    <h2>HarvestGuard fruit monitor</h2>
+    <dl><dt>State</dt><dd><i class="led g"></i>Built</dd><dt>Role</dt><dd>Casing design, 3D printing and soldering</dd><dt>Period</dt><dd>August to September 2026</dd><dt>Tools</dt><dd>STM32, Onshape</dd></dl>
+  </div>
+  <div class="body">
+    <p>Fruit can spoil in transport before anyone notices. The team built a monitor that uses STM32 edge AI boards to track the condition of the load and alert the driver. I designed the casing in Onshape, printed it and helped with soldering.</p>
+    <p>The project was named first runner-up, which is second place, at ST Tech Day Philippines on 24 September 2026. The team received an award of PHP 30,000 from STMicroelectronics.</p>
+    <div class="shots award">
+      <figure><img loading="lazy" src="../images/st-tech-day.jpg" alt="Finalists on stage at ST Tech Day Philippines"><figcaption>ST Tech Day Philippines, 24 September 2026.</figcaption></figure>
+      <figure><img loading="lazy" src="../images/harvestguard-award.jpg" alt="Award board naming HarvestGuard, Batangas State University, as first runner-up"><figcaption>Award board.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="rccar" class="wrap project">
+  <div class="side">
+    <h2>RC car and wireless controller</h2>
+    <dl><dt>State</dt><dd><i class="led g"></i>Built</dd><dt>Role</dt><dd>Design, firmware and build</dd><dt>Tools</dt><dd>ESP32, Arduino, ESP-NOW, BLE, 3D printing</dd></dl>
+  </div>
+  <div class="body">
+    <p>The car uses omnidirectional wheels and also supports tank steering. I built a separate ESP32 controller with joysticks, a slider, a rotary knob and mechanical keys. The two communicate through ESP-NOW and BLE, and a phone can also drive the car through Bluetooth.</p>
+    <div class="shots car">
+      <figure><img loading="lazy" src="../images/rc-car.jpg" alt="RC car chassis with ESP32, Arduino and mecanum wheels"><figcaption>Car chassis with the ESP32, motor control and battery pack.</figcaption></figure>
+      <figure><img loading="lazy" src="../images/controller-parts.jpg" alt="Controller parts laid out on a cutting mat"><figcaption>Controller parts before wiring.</figcaption></figure>
+      <figure><img loading="lazy" src="../images/controller.jpg" alt="Assembled controller"><figcaption>Controller in its casing.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="battery" class="wrap project">
+  <div class="side">
+    <h2>Battery monitor</h2>
+    <dl><dt>State</dt><dd><i class="led g"></i>Prototype completed</dd><dt>Role</dt><dd>Firmware, protoboard and casing</dd><dt>Period</dt><dd>September 2026, on-the-job training</dd><dt>Tools</dt><dd>ESP32, INA219</dd></dl>
+  </div>
+  <div class="body">
+    <p>The device tracks voltage, current and power over time while a battery charges, or discharges through a resistor load. I worked with an engineer of the Electronic Systems Research Center.</p>
+    <figure><img loading="lazy" src="../images/battery-monitor.jpg" alt="ESP32, two INA219 modules and ceramic resistors on a protoboard"><figcaption>Two INA219 modules, an ESP32 and five 6.2-ohm, 10 W load resistors. The printed casing has ventilation openings beside the resistors.</figcaption></figure>
+  </div>
+</section>
+
+<section id="handyshopy" class="wrap project">
+  <div class="side">
+    <h2>HandyShopy bag carrier</h2>
+    <dl><dt>State</dt><dd><i class="led g"></i>Working prototype</dd><dt>Role</dt><dd>One of two designers</dd><dt>Team</dt><dd>Five</dd><dt>Period</dt><dd>October to December 2026</dd><dt>Tools</dt><dd>Onshape, 3D printing</dd></dl>
+  </div>
+  <div class="body">
+    <p>Thin bag handles press into the fingers when several bags are carried at once. This carrier spreads the load over a shaped grip and holds the bags on five separate hooks. Flexible printed links join the hooks to the grip, so each bag can hang straight down. Its maximum load has not been measured.</p>
+    <div class="shots handy">
+      <figure><img loading="lazy" src="../images/handyshopy.jpg" alt="Printed bag carrier with five hooks"><figcaption>Printed prototype with flexible links.</figcaption></figure>
+      <figure><img loading="lazy" src="../images/handyshopy-use.jpg" alt="Bag carrier holding three bags in a shop"><figcaption>Holding three bags in a supermarket.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="builds" class="wrap">
+  <h2>More builds</h2>
+  <h3>A circuit board made by hand</h3>
+  <p class="intro">Team work: designed in KiCad, etched in acid and drilled. Boards like this link the ESP32 to the drivers in the jeepney and elevator models below.</p>
+  <div class="shots three steps">
+    <figure><img loading="lazy" src="../images/pcb-toner.jpg" alt="Etched board with black toner on the tracks"><figcaption><b>1. Etched.</b> Toner still covers the tracks.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/pcb-copper.jpg" alt="Bare copper tracks on a handmade board"><figcaption><b>2. Cleaned.</b> Some tracks are pitted from etching.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/pcb-soldered.jpg" alt="Soldered underside with reinforced tracks"><figcaption><b>3. Soldered.</b> Weak tracks reinforced with solder.</figcaption></figure>
+  </div>
+  <h3>Training, commissioned and exhibition work</h3>
+  <div class="gallery">
+    <figure><img loading="lazy" src="../images/drone.jpg" alt="Quadcopter with printed legs and payload body"><figcaption><b>Student thesis drone.</b> Helped build the payload chassis below the frame.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/drone-body-cad.jpg" alt="CAD view of the drone payload body"><figcaption><b>Drone body in Onshape.</b> Casing with mounting clips and access openings.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/helmet.jpg" alt="3D printed helmet during trial assembly"><figcaption><b>Printed helmet.</b> Sections taped together for a trial fit.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/sumo-robot.jpg" alt="Assembled mini sumo robot"><figcaption><b>Sumo robot.</b> Commercial kit, assembled and programmed.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/smoke-electronics.jpg" alt="ESP32 with particle sensor, buzzer and fan"><figcaption><b>Smoke detector electronics.</b> ESP32, particle sensor, buzzer and fan before casing.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/cake-box.jpg" alt="Printed music box with a cake inside"><figcaption><b>Birthday cake box.</b> Plays a song when opened. Arduino Nano and buzzer.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/pen-plotter.jpg" alt="Belt-driven pen plotter"><figcaption><b>Pen plotter.</b> Demonstrated at a university course exhibition.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/foam-car.jpg" alt="White foam-board car with ESP32 and motor shield"><figcaption><b>Foam-board car.</b> ESP32 with a motor shield, shown at the same exhibition.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/kit-robot.jpg" alt="Wheeled robot built from a construction kit"><figcaption><b>Emergency robot.</b> Built from a WeeeMake construction kit.</figcaption></figure>
+  </div>
+  <h3>School work</h3>
+  <div class="gallery">
+    <figure><img loading="lazy" src="../images/jeepney-model.jpg" alt="Painted jeepney model with wheels and wiring"><figcaption><b>Jeepney model.</b> Team project. ESP32, lights, servos and motor driver.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/elevator-model.jpg" alt="Three-level printed elevator model"><figcaption><b>Elevator model.</b> Team project. 3D printed, with stepper motors.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/amplifier.jpg" alt="Triangular case labelled multi-stage transistor amplifier"><figcaption><b>Multi-stage transistor amplifier.</b> Team of three. Labelled voltage gain of 113.</figcaption></figure>
+    <figure><img loading="lazy" src="../images/de10-lite.jpg" alt="DE10-Lite FPGA board showing 123456"><figcaption><b>DE10-Lite FPGA board.</b> Shown running a display demo.</figcaption></figure>
+    <figure class="wide"><img loading="lazy" src="../images/lab-bench.jpg" alt="Oscilloscope, bench supply, multimeter and converter trainer"><figcaption><b>Lab bench.</b> Converter trainer measured with an oscilloscope, bench supply and multimeter.</figcaption></figure>
+  </div>
+  <p class="intro"><b>Coin timer.</b> Class project modeled on a piso net. Each button press adds 5 seconds to a countdown, up to 30 seconds. I built it on the DE10-Lite and in 74-series logic ICs.</p>
+</section>
+
+<section id="experience" class="wrap project">
+  <div class="side"><h2>Experience and awards</h2></div>
+  <div class="body">
+    <h3>On-the-job trainee, Electronic Systems Research Center</h3>
+    <p class="when">August to November 2026</p>
+    <ul>
+      <li>Built the battery monitor above, prepared the schematic for an Acconeer XE121 radar sensor and helped build a drone payload chassis.</li>
+      <li>Modeled and printed a phone eyepiece with adjustable focus for camera-based eye inspection, and a helmet.</li>
+      <li>Coached elementary pupils in Arduino robotics and helped complete two sumo robots and a dozer robot for a DepEd competition.</li>
+    </ul>
+    <h3>Commissioned work, about 10 devices</h3>
+    <ul>
+      <li><b>Smoke and vape detector prototype.</b> Wiring, casing and live tests of an ESP32 device with gas and particle sensors.</li>
+      <li><b>Motorcycle crash alert device.</b> CAD model and casing for a unit that combines motion sensing, GPS and SMS.</li>
+      <li><b>Omnidirectional wind turbine rotor.</b> Modeled in Onshape with one partner. Six versions were compared in OpenFOAM simulations, with AI-assisted scripts. A small mock-up has been printed. The full-size rotor has not been built.</li>
+      <li><b>3D printing for customers.</b> Printing with advice on structure, settings and material.</li>
+    </ul>
+    <h3>Awards and leadership</h3>
+    <table class="years"><tbody>
+      <tr><td>2026</td><td>1st runner-up (2nd place), team, STM32 Hackathon, ST Tech Day Philippines</td></tr>
+      <tr><td>2025</td><td>1st place, team, IECEP Regional Hackathon, De La Salle Lipa</td></tr>
+      <tr><td>2024</td><td>1st place, team, IECEP Regional Math Olympiad, De La Salle Lipa</td></tr>
+      <tr><td>2023 to 2025</td><td>Technical Coordinator and Media Editor, Association of DOST-SEI Scholars, Batangas State University</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section id="about" class="wrap project">
+  <div class="side"><h2>About me</h2>
+    <figure class="me"><img loading="lazy" src="../images/students-summit.jpg" alt="Rei on stage at the National Students' Summit"><figcaption>National Students&rsquo; Summit, IECEP, November 2026.</figcaption></figure>
+  </div>
+  <div class="body">
+    <p class="big">I am Rei, an Electronics Engineering student who likes to take a device the whole way: the circuit, the firmware, and the case that people hold. I lean toward hardware and exterior design, and my goal is to work in integrated circuit design.</p>
+    <h3>Education</h3>
+    <p>Bachelor of Science in Electronics Engineering, Batangas State University, 2023 to 2027 (expected). Specialization: Microelectronics Architecture. DOST-SEI scholar. General weighted average: 1.92, where 1.00 is the highest grade.</p>
+    <h3>What I work with</h3>
+    <table class="skills"><tbody>
+      <tr><td>Digital design</td><td>Verilog, SystemVerilog, Vivado, RTL simulation, <span class="nb">RISC-V</span></td></tr>
+      <tr><td>Embedded systems</td><td>ESP32, Arduino, C++, SPI, I2C, I2S, UART, sensor integration</td></tr>
+      <tr><td>Boards and products</td><td>KiCad, Onshape, 3D printing, soldering, enclosure design</td></tr>
+      <tr><td>Lab instruments</td><td>Multimeter, oscilloscope, signal generator, logic analyzer, bench power supply</td></tr>
+    </tbody></table>
+    <h3>Next steps</h3>
+    <p>Run the <span class="nb">RISC-V</span> core on the FPGA board, connect the timer, and measure interrupt latency and context-switch time.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">For work, or for a device you need built, email <a href="mailto:rbmillano97@gmail.com">rbmillano97@gmail.com</a>.</p>
+    <p class="links"><a href="../Millano_Rei_Benedict_Resume.pdf" download>Resume (PDF)</a><a href="../Millano_Rei_Benedict_Portfolio.pdf" download>Portfolio (PDF)</a><a href="https://github.com/rbMill">GitHub</a><a href="https://www.linkedin.com/in/rei-benedict-millano-067442312/">LinkedIn</a></p>
+    <p>From Bicol, based in Batangas City, Philippines</p>
+  </div>
+</footer>
+</body>
+</html>

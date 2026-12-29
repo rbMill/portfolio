@@ -53,7 +53,7 @@ A two-layer KiCad board, fabricated through JLCPCB, that displays and compares t
 
 ![Comparator board under power, A = 6 and B = -1](images/comparator-running.jpg)
 
-Pairs with a negative A and a positive B are still to be checked.
+Known bug: the comparison is wrong for some negative inputs. A fix is planned for a later version.
 
 ## RC car and wireless controller
 
@@ -122,3 +122,7 @@ The handmade boards were designed in KiCad and etched in acid as team work. They
 ## Education
 
 Bachelor of Science in Electronics Engineering, Batangas State University, 2023 to 2027 (expected). General weighted average: 1.92, where 1.00 is the highest grade.
+
+## About this site
+
+`index.html`, `style.css` and `main.js` are the website: plain files, no build step. The Mayon picture at the top (`images/mayon.webp`) is AI-generated and pixelated, and all project photos are real. `print/` is the page that the portfolio PDF is made from. Search for `TODO` in `index.html` to find the places for new project links and photos.

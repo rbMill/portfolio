@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Millano;Rei Benedict;L.;;
+FN:Rei Benedict L. Millano
+ORG:RLM Makers of Electronics
+TITLE:Electronics Engineering Student
+EMAIL;TYPE=INTERNET:rbmillano97@gmail.com
+ADR;TYPE=WORK:;;;Batangas City;;;Philippines
+URL:https://rbmill.github.io/portfolio/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/rei-benedict-millano-067442312/
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/J0JHI/
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/reimillano/
+X-SOCIALPROFILE;TYPE=github:https://github.com/rbMill
+END:VCARD
