@@ -122,3 +122,7 @@ The handmade boards were designed in KiCad and etched in acid as team work. They
 ## Education
 
 Bachelor of Science in Electronics Engineering, Batangas State University, 2023 to 2027 (expected). General weighted average: 1.92, where 1.00 is the highest grade.
+
+## About this site
+
+`index.html`, `style.css` and `main.js` are the website: plain files, no build step. The mountain in the header is Mayon drawn as contour lines on a microchip. `print/` is the page that the portfolio PDF is made from. Search for `TODO` in `index.html` to find the places for new project links and photos.
