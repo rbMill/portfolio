@@ -143,3 +143,5 @@ footer .links{margin:20px 0}
  .years{break-inside:avoid}.years td:first-child{width:23mm;min-width:0!important;padding-right:2mm}.years td{padding-block:1mm}.skills td:first-child{width:38mm}
  footer{padding-block:7mm;margin-top:6mm;break-inside:avoid}
 }
+
+.me.face img{aspect-ratio:1;object-position:50% 0}
