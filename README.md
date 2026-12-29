@@ -2,12 +2,12 @@
 
 Fourth-year Electronics Engineering student at Batangas State University, graduating in 2027. I take devices from circuit and firmware to a finished 3D printed enclosure, and I lead the hardware work of a RISC-V processor capstone on FPGA.
 
-[Print version (PDF)](Millano_Rei_Benedict_Portfolio.pdf) | [LinkedIn](https://www.linkedin.com/in/rei-benedict-millano-067442312/) | rbmillano97@gmail.com
+**[Open the website](https://rbmill.github.io/portfolio/)** | [Resume (PDF)](Millano_Rei_Benedict_Resume.pdf) | [Portfolio (PDF)](Millano_Rei_Benedict_Portfolio.pdf) | [LinkedIn](https://www.linkedin.com/in/rei-benedict-millano-067442312/) | rbmillano97@gmail.com
 
 | Project | My part | Status and evidence |
 | --- | --- | --- |
 | [Preemptive multitasking on RISC-V](#preemptive-multitasking-on-risc-v) | Project lead, hardware | In development. 12,057 block-level checks, 0 errors |
-| [ADEN 2.5 attendance device](#aden-25-attendance-device) | Firmware, interface, enclosure | Built and tested. 118 of 119 students logged |
+| [ADEN 2.5 attendance device](#aden-25-attendance-device) | Firmware, interface, enclosure | Built and tested. 118 of 119 entries logged |
 | [DPCM image compressor](#dpcm-image-compressor) | Team member | Simulated. 52.96 dB PSNR on a test image |
 | [4-bit comparator board](#4-bit-comparator-board) | Schematic and PCB layout | Fabricated, assembled and powered |
 | [RC car and wireless controller](#rc-car-and-wireless-controller) | Design, firmware, build | Built |
