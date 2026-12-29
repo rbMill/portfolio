@@ -125,4 +125,4 @@ Bachelor of Science in Electronics Engineering, Batangas State University, 2023 
 
 ## About this site
 
-`index.html`, `style.css` and `main.js` are the website: plain files, no build step. The Mayon picture at the top (`images/mayon.webp`) is AI-generated, and all project photos are real. `print/` is the page that the portfolio PDF is made from. Search for `TODO` in `index.html` to find the places for new project links and photos.
+`index.html`, `style.css` and `main.js` are the website: plain files, no build step. The Mayon picture at the top (`images/mayon.webp`) is AI-generated and pixelated, and all project photos are real. `print/` is the page that the portfolio PDF is made from. Search for `TODO` in `index.html` to find the places for new project links and photos.
