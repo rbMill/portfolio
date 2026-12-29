@@ -29,7 +29,7 @@ The core has not run on the FPGA board yet. The testbenches and interrupt fixes 
 
 ## ADEN 2.5 attendance device
 
-A self-contained attendance recorder built around an ESP32-S3 by a team of five. The firmware uses a state machine, filters touch input over ten samples, and saves each record to flash memory before sending it by Wi-Fi.
+A self-contained attendance recorder built around an ESP32-S3 by a team of five. Students enter their student code on the touchscreen. The NFC module is installed, but card reading does not work yet because of driver problems. The firmware uses a state machine, filters touch input over ten samples, and saves each record to flash memory before sending it by Wi-Fi.
 
 | Breadboard | Internal frame | Finished device |
 | --- | --- | --- |
@@ -91,11 +91,15 @@ A carrier with a shaped grip and five hooks on flexible printed links. School pr
 
 ## Circuits, boards and school builds
 
+The handmade boards were designed in KiCad and etched in acid as team work. They link the ESP32 to stepper drivers in the elevator model, and to lights, servos and a motor driver in the jeepney model.
+
+**Coin timer.** A class project modeled on a piso net: each button press adds 5 seconds to a countdown, up to 30 seconds. Implemented on the DE10-Lite and also built from 74-series logic ICs.
+
 | Handmade PCB, etched | Toner removed | Soldered |
 | --- | --- | --- |
 | ![Etched board with toner](images/pcb-toner.jpg) | ![Copper tracks](images/pcb-copper.jpg) | ![Soldered underside](images/pcb-soldered.jpg) |
 
-| DE10-Lite FPGA board | Lab bench | Multi-stage amplifier, team of three |
+| DE10-Lite FPGA board, display demo | Lab bench | Multi-stage amplifier, team of three |
 | --- | --- | --- |
 | ![DE10-Lite showing 123456](images/de10-lite.jpg) | ![Oscilloscope and bench supply](images/lab-bench.jpg) | ![Amplifier in its case](images/amplifier.jpg) |
 
@@ -103,8 +107,18 @@ A carrier with a shaped grip and five hooks on flexible printed links. School pr
 | --- | --- | --- |
 | ![ESP32 and particle sensor](images/smoke-electronics.jpg) | ![Jeepney model](images/jeepney-model.jpg) | ![Elevator model](images/elevator-model.jpg) |
 
+| Pen plotter, exhibition | Foam-board car, exhibition |
+| --- | --- |
+| ![Pen plotter](images/pen-plotter.jpg) | ![Foam-board car](images/foam-car.jpg) |
+
 ## Awards
 
 - 2026: 1st runner-up (2nd place), team, STM32 Hackathon, ST Tech Day Philippines
 - 2025: 1st place, team, IECEP Regional Hackathon
 - 2024: 1st place, team, IECEP Regional Math Olympiad
+
+![ST Tech Day Philippines, 24 September 2026](images/st-tech-day.jpg)
+
+## Education
+
+Bachelor of Science in Electronics Engineering, Batangas State University, 2023 to 2027 (expected). General weighted average: 1.92, where 1.00 is the highest grade.
